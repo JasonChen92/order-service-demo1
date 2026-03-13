@@ -1,0 +1,11 @@
+package com.chenxin.study.microservices.order_service.service;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+@FeignClient(name = "user-service")
+public interface UserFeign {
+    @GetMapping("/user/get/{id}")
+    String getUsername(@PathVariable("id") Integer id);
+}
